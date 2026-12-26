@@ -87,7 +87,7 @@ if (quote) {
 // Web3Forms (web3forms.com) emails each request to the inbox this key was created for.
 // The key is meant to be public. To change the inbox, create a new key there and replace it here.
 const FORM_ENDPOINT = "https://api.web3forms.com/submit";
-const FORM_ACCESS_KEY = "YOUR_ACCESS_KEY";
+const FORM_ACCESS_KEY = "ea563f59-fb00-471a-8928-b69452737a8d";
 
 // Each check returns an error message, or "" when the value is fine.
 const validators = {

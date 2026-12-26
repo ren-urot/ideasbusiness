@@ -307,8 +307,7 @@
 }
 .why-image {
   min-height: 716px;
-  background: url("../public/assets/3af6945a690ca836.png") center / cover no-repeat;
-  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+  background: url("../public/assets/3af6945a690ca836.png") right center / cover no-repeat; /* the slanted edge is part of the image */
 }
 .why-copy {
   padding: 80px clamp(28px, 6vw, 118px) 55px 0;
@@ -531,7 +530,7 @@ blockquote cite {
   .strip-divider { width: 100%; height: 1px; }
   .service-grid { grid-template-columns: 1fr; max-width: 470px; }
   .why-section { grid-template-columns: 1fr; }
-  .why-image { min-height: 390px; clip-path: none; }
+  .why-image { min-height: 390px; }
   .why-copy { padding: 55px 24px 65px; }
   .testimonials { min-height: 680px; }
   .testimonial-wrap { grid-template-columns: 42px 1fr 42px; gap: 10px; margin-top: 55px; }

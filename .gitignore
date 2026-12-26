@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+
+# Local only: backup of the original export
+/_original/
+
+# Leftover Figma/Vite setup; the site has no build step
+/figma/
+/package.json
+/tsconfig.json
+/vite.config.ts
+/src/vite-env.d.ts

@@ -169,7 +169,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
         data.get("message"),
       ].join("\r\n"),
     );
-    window.location.href = `mailto:appointment@ideasbusiness.ky?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:rsairsingh@gmail.com?subject=${subject}&body=${body}`;
     status.hidden = false;
   });
 });

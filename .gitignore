@@ -10,3 +10,6 @@ node_modules/
 /tsconfig.json
 /vite.config.ts
 /src/vite-env.d.ts
+
+# Holds the private inbox address; upload it to the web host by hand
+/send-config.php

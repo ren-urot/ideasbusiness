@@ -408,7 +408,9 @@ blockquote cite {
   gap: 45px;
 }
 .footer-brand > p { max-width: 320px; margin-top: 25px; color: #ffffffc7; font-size: 13px; line-height: 1.65; }
-.socials { display: block; margin-top: 25px; }
+.socials { display: flex; gap: 16.5px; margin-top: 25px; }
+.socials a { transition: opacity .2s; }
+.socials a:hover { opacity: .7; }
 .footer-column { display: flex; flex-direction: column; gap: 15px; }
 .footer-column h2 {
   margin-bottom: 4px;

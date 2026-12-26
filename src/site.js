@@ -231,3 +231,20 @@ if (appointmentDialog) {
   appointmentDialog.addEventListener("shown.bs.modal", () => form.elements.namedItem("name").focus());
   appointmentDialog.addEventListener("hidden.bs.modal", () => trigger?.focus());
 }
+
+/* ---------- Back to top ---------- */
+{
+  // "fixed-bottom" lets Bootstrap keep the button in place while a pop-up hides the scrollbar.
+  const bar = document.createElement("div");
+  bar.className = "back-to-top fixed-bottom";
+  bar.innerHTML = `<button type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>`;
+  document.body.append(bar);
+  const toggle = () => bar.classList.toggle("is-visible", window.scrollY > 500);
+  window.addEventListener("scroll", toggle, { passive: true });
+  toggle();
+  bar.firstElementChild.addEventListener("click", () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+    document.querySelector(".site-header a")?.focus({ preventScroll: true });
+  });
+}

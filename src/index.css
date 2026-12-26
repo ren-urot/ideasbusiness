@@ -381,6 +381,7 @@ blockquote cite {
   gap: 54px;
   padding: 35px 24px;
 }
+.cta-tint { background: var(--cream); }
 .cta > img { width: 95px; height: 103px; object-fit: contain; }
 .cta h2 {
   font-family: "Playfair Display", Georgia, serif; font-weight: 600;
@@ -727,3 +728,24 @@ main:focus { outline: none; }
 
 @media (max-width: 1100px) { .detail-section .detail-reasons { grid-template-columns: 1fr; } }
 @media (max-width: 780px) { .detail-actions { justify-content: flex-start; } }
+
+/* Back to top */
+.back-to-top { display: flex; justify-content: flex-end; padding: 0 24px 24px; pointer-events: none; }
+.back-to-top button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .2s, visibility .2s;
+}
+.back-to-top.is-visible button { visibility: visible; opacity: 1; pointer-events: auto; }
+.back-to-top button:hover { background: var(--navy); color: var(--gold); border-color: var(--gold); }
+.back-to-top button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+@media (max-width: 780px) { .back-to-top { padding: 0 16px 16px; } }
+@media print { .back-to-top { display: none; } }

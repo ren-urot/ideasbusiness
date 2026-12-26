@@ -84,10 +84,8 @@ if (quote) {
 }
 
 /* ---------- Appointment forms (booking dialog and Contact page) ---------- */
-// Web3Forms (web3forms.com) emails each request to the inbox this key was created for.
-// The key is meant to be public. To change the inbox, create a new key there and replace it here.
-const FORM_ENDPOINT = "https://api.web3forms.com/submit";
-const FORM_ACCESS_KEY = "ea563f59-fb00-471a-8928-b69452737a8d";
+// send.php, in the site's main folder, emails each request. It needs a web host with PHP.
+const FORM_ENDPOINT = new URL("../send.php", document.currentScript.src);
 
 // Each check returns an error message, or "" when the value is fine.
 const validators = {
@@ -169,19 +167,7 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
     try {
       const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: FORM_ACCESS_KEY,
-          subject: `Website request: ${data.get("service")}`,
-          from_name: "Ideas Business website",
-          replyto: email,
-          name: data.get("name"),
-          email,
-          phone: data.get("phone") || "Not provided",
-          service: data.get("service"),
-          message: data.get("message"),
-          botcheck: data.has("botcheck"),
-        }),
+        body: data,
         signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();

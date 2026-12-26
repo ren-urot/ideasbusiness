@@ -601,7 +601,8 @@ main:focus { outline: none; }
 .appointment-form :is(.form-control, .form-select).is-invalid { border-color: var(--bs-form-invalid-border-color); }
 .appointment-form :is(.form-control, .form-select).is-valid { border-color: var(--bs-form-valid-border-color); }
 .appointment-form .invalid-feedback { font-size: 13px; }
-.appointment-form a { text-decoration: underline; }
+.appointment-form .gold-button:disabled { opacity: 0.65; cursor: wait; }
+.appointment-form .form-status { font-size: 15px; overflow-wrap: anywhere; }
 .form-heading { font-family: "Playfair Display", Georgia, serif; font-size: 28px; font-weight: 700; }
 
 /* Contact */

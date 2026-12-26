@@ -84,6 +84,11 @@ if (quote) {
 }
 
 /* ---------- Appointment forms (booking dialog and Contact page) ---------- */
+// Web3Forms (web3forms.com) emails each request to the inbox this key was created for.
+// The key is meant to be public. To change the inbox, create a new key there and replace it here.
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+const FORM_ACCESS_KEY = "YOUR_ACCESS_KEY";
+
 // Each check returns an error message, or "" when the value is fine.
 const validators = {
   name(value) {
@@ -113,7 +118,7 @@ function selectService(form, slug) {
   if (index >= 0) form.elements.namedItem("service").selectedIndex = index + 1; // 0 is "Select a service"
 }
 
-document.querySelectorAll("[data-mail-form]").forEach((form) => {
+document.querySelectorAll("[data-contact-form]").forEach((form) => {
   const status = form.querySelector(".form-status");
 
   // Links such as contact-us/index.html?service=consultancy-services preselect a service.
@@ -146,8 +151,56 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
     });
   });
 
+  const button = form.querySelector('[type="submit"]');
+  const buttonText = button.textContent;
+  const showStatus = (type, message) => {
+    status.className = `form-status alert alert-${type} mb-0`;
+    status.textContent = message;
+    status.hidden = false;
+    status.focus();
+  };
+
+  async function send() {
+    const data = new FormData(form);
+    const email = data.get("email");
+    button.disabled = true;
+    button.textContent = "Sending…";
+    status.hidden = true;
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: FORM_ACCESS_KEY,
+          subject: `Website request: ${data.get("service")}`,
+          from_name: "Ideas Business website",
+          replyto: email,
+          name: data.get("name"),
+          email,
+          phone: data.get("phone") || "Not provided",
+          service: data.get("service"),
+          message: data.get("message"),
+          botcheck: data.has("botcheck"),
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message);
+      form.reset();
+      showStatus("success", `Thank you. Your request was sent successfully. We’ll reply to ${email}.`);
+    } catch (error) {
+      // Keep what the visitor typed so they can try again.
+      console.error("Form was not sent:", error);
+      showStatus("danger", "Sorry, we couldn’t confirm your request was sent. Please try again, or call +1 345 946-8081.");
+    } finally {
+      button.disabled = false;
+      button.textContent = buttonText;
+    }
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (button.disabled) return;
     const invalid = fields.filter((field) => !validate(field));
     if (invalid.length) {
       status.hidden = true;
@@ -157,20 +210,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
     fields.forEach((field) => {
       if (field.tagName !== "SELECT") field.value = field.value.trim();
     });
-    const data = new FormData(form);
-    const subject = encodeURIComponent(`Appointment request: ${data.get("service")}`);
-    const body = encodeURIComponent(
-      [
-        `Name: ${data.get("name")}`,
-        `Email: ${data.get("email")}`,
-        `Phone: ${data.get("phone") || "Not provided"}`,
-        `Service: ${data.get("service")}`,
-        "",
-        data.get("message"),
-      ].join("\r\n"),
-    );
-    window.location.href = `mailto:rsairsingh@gmail.com?subject=${subject}&body=${body}`;
-    status.hidden = false;
+    send();
   });
 });
 

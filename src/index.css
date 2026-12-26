@@ -749,3 +749,5 @@ main:focus { outline: none; }
 .back-to-top button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 @media (max-width: 780px) { .back-to-top { padding: 0 16px 16px; } }
 @media print { .back-to-top { display: none; } }
+/* Leave room for the button beside the last line of the footer. */
+@media (max-width: 1365px) { .site-footer .legal { padding-right: 72px; } }

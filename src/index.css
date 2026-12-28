@@ -766,4 +766,5 @@ main:focus { outline: none; }
 
 /* Larger tap areas for footer and breadcrumb links, without moving them */
 .footer-column a { padding-block: 6px; margin-block: -6px; }
+.details a img { top: 10px; } /* 4px, plus the 6px above */
 .legal a, .about-breadcrumb a { display: inline-block; padding-block: 8px; margin-block: -8px; }

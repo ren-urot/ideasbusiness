@@ -1,3 +1,15 @@
+/* ---------- Hosting helpers ---------- */
+// Opened by double-clicking a file: folder links need the file name.
+if (window.location.protocol === "file:") {
+  document.querySelectorAll('a[href]').forEach((link) => {
+    if (link.protocol === "file:" && link.pathname.endsWith("/")) link.pathname += "index.html";
+  });
+}
+// Keep the temporary GitHub copy out of search results.
+if (window.location.hostname.endsWith("github.io")) {
+  document.head.append(Object.assign(document.createElement("meta"), { name: "robots", content: "noindex" }));
+}
+
 "use strict";
 
 /* ---------- Mobile navigation ---------- */
@@ -143,7 +155,7 @@ function selectService(form, slug) {
 document.querySelectorAll("[data-contact-form]").forEach((form) => {
   const status = form.querySelector(".form-status");
 
-  // Links such as contact-us/index.html?service=consultancy-services preselect a service.
+  // Links such as contact-us/?service=consultancy-services preselect a service.
   selectService(form, new URLSearchParams(window.location.search).get("service"));
 
   // Show our own messages instead of the browser's pop-ups.

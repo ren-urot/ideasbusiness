@@ -307,7 +307,7 @@
 }
 .why-image {
   min-height: 716px;
-  background: url("../public/assets/3af6945a690ca836.png") right center / cover no-repeat; /* the slanted edge is part of the image */
+  background: url("../public/assets/cayman-coast.jpg") right center / cover no-repeat; /* the slanted edge is part of the image */
 }
 .why-copy {
   padding: 80px clamp(28px, 6vw, 118px) 55px 0;
@@ -340,7 +340,7 @@
   padding: 72px 24px 80px;
   background:
     linear-gradient(rgba(246,238,223,.91), rgba(246,238,223,.91)),
-    url("../public/assets/886e241cf26ed861.jpg") center / cover no-repeat;
+    url("../public/assets/886e241cf26ed861.jpg?v=2") center / cover no-repeat;
 }
 .testimonial-wrap {
   width: min(100%, 1200px);
@@ -468,11 +468,11 @@ blockquote cite {
 .service-page-hero[data-service] {
   background: linear-gradient(90deg, #0d2b47 12%, #0d2b47ed 48%, #0d2b4766), var(--service-photo) right 45% / cover no-repeat !important;
 }
-.service-page-hero[data-service="notary-public-services"] { --service-photo: url("../public/assets/93444caaac7a4aaa.jpg"); }
+.service-page-hero[data-service="notary-public-services"] { --service-photo: url("../public/assets/93444caaac7a4aaa.jpg?v=2"); }
 .service-page-hero[data-service="real-estate-and-timeshare-closings"] { --service-photo: url("../public/assets/services/closings-hero.jpg"); }
 .consultancy-page .service-page-hero[data-service="consultancy-services"] {
   background: linear-gradient(90deg, #0d2b47 12%, #0d2b47ed 48%, #0d2b4766),
-    var(--dark-navy) url("../public/assets/93444caaac7a4aaa.jpg") center 45% / cover no-repeat !important;
+    var(--dark-navy) url("../public/assets/93444caaac7a4aaa.jpg?v=2") center 45% / cover no-repeat !important;
 }
 .consultancy-page .hero-shade {
   background: linear-gradient(90deg, #0d2b47f5, #0d2b47b0 43%, #0d2b471a 78%);
@@ -763,3 +763,7 @@ main:focus { outline: none; }
 @media print { .back-to-top { display: none; } }
 /* Leave room for the button beside the last line of the footer. */
 @media (max-width: 1365px) { .site-footer .legal { padding-right: 72px; } }
+
+/* Larger tap areas for footer and breadcrumb links, without moving them */
+.footer-column a { padding-block: 6px; margin-block: -6px; }
+.legal a, .about-breadcrumb a { display: inline-block; padding-block: 8px; margin-block: -8px; }

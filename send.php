@@ -24,9 +24,28 @@ function encodeHeader(string $text): string
     return '=?UTF-8?B?' . base64_encode($text) . '?=';
 }
 
+// Counts requests in a temporary file. Addresses are stored only as hashes.
+function overLimit(string $key, int $limit, int $seconds): bool
+{
+    $log = sys_get_temp_dir() . '/ideas-form-' . hash('sha256', __DIR__ . $key);
+    $times = is_file($log) ? array_map('intval', file($log, FILE_IGNORE_NEW_LINES) ?: []) : [];
+    $recent = array_filter($times, fn (int $time): bool => $time > time() - $seconds);
+    if (count($recent) >= $limit) {
+        return true;
+    }
+    $recent[] = time();
+    @file_put_contents($log, implode("\n", $recent), LOCK_EX);
+    return false;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     finish(405, false, 'Only POST is allowed.');
+}
+// Accept only forms on this website.
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin !== '' && preg_replace('#^https?://#i', '', $origin) !== ($_SERVER['HTTP_HOST'] ?? '')) {
+    finish(403, false, 'Not allowed.');
 }
 if (!is_file(__DIR__ . '/send-config.php')) {
     error_log('Website form: send-config.php is missing.');
@@ -55,17 +74,12 @@ if (!$valid) {
     finish(422, false, 'Please check the form and try again.');
 }
 
-// At most 5 requests per visitor every 10 minutes.
-$log = sys_get_temp_dir() . '/ideas-form-' . hash('sha256', __DIR__ . ($_SERVER['REMOTE_ADDR'] ?? ''));
-$recent = array_filter(
-    is_file($log) ? array_map('intval', file($log, FILE_IGNORE_NEW_LINES) ?: []) : [],
-    fn (int $time): bool => $time > time() - 600
-);
-if (count($recent) >= 5) {
+// At most 5 requests per visitor every 10 minutes, and 60 an hour in total.
+// Behind Cloudflare every visitor shares REMOTE_ADDR, so use the address it passes on.
+$visitor = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
+if (overLimit($visitor, 5, 600) || overLimit('everyone', 60, 3600)) {
     finish(429, false, 'Too many requests.');
 }
-$recent[] = time();
-@file_put_contents($log, implode("\n", $recent), LOCK_EX);
 
 $body = "Name: $name\nEmail: $email\nPhone: " . ($phone ?: 'Not provided') . "\nService: $service\n\n$message\n";
 $headers = [

@@ -1,0 +1,55 @@
+# Rules for the live web host (Apache/cPanel). GitHub ignores this file.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One address for the site: https://ideasbusiness.ky
+  RewriteCond %{HTTP_HOST} ^(www\.)?ideasbusiness\.ky$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://ideasbusiness.ky%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.ideasbusiness\.ky$ [NC]
+  RewriteRule ^ https://ideasbusiness.ky%{REQUEST_URI} [R=301,L]
+
+  # Private files: settings, backups and hidden files
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+  RewriteRule (^|/)send-config\.php$ - [F,L]
+  RewriteRule \.(zip|bak|old|sql|log|ini|wpress)$ - [F,L,NC]
+
+  # Works out the site's folder, so the rules below also work in a test folder
+  RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+  RewriteRule ^(.*)$ - [E=BASE:%1]
+
+  # Page addresses from the old website
+  RewriteRule ^(notary-public-services|real-estate-and-timeshare-closings|consultancy-services)/?$ %{ENV:BASE}services/$1/ [R=301,L]
+
+  # /about/index.html becomes /about/
+  RewriteCond %{THE_REQUEST} \s/[^?\s]*index\.html[?\s]
+  RewriteRule ^(.*/)?index\.html$ %{ENV:BASE}$1 [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  # Browsers remember to use HTTPS for 6 months
+  Header always set Strict-Transport-Security "max-age=15552000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+
+  <FilesMatch "\.(css|js|woff2|jpg|png|webp|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>

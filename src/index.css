@@ -351,10 +351,23 @@
   gap: 35px;
   align-items: center;
 }
-.round-control { width: 54px; height: 54px; border-radius: 50%; }
-.round-control img { width: 54px; height: 54px; }
-.round-control:hover { transform: scale(1.08); }
+.round-control {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gold);
+  transition: background-color .2s, color .2s, transform .2s;
+}
+.round-control:active { background: var(--gold); color: white; }
+@media (hover: hover) {
+  .round-control:hover { background: var(--gold); color: white; transform: scale(1.08); }
+}
 blockquote {
+  align-content: center;
   max-width: 900px;
   margin: auto;
   text-align: center;
@@ -534,7 +547,7 @@ blockquote cite {
   .why-copy { padding: 55px 24px 65px; }
   .testimonials { min-height: 680px; }
   .testimonial-wrap { grid-template-columns: 42px 1fr 42px; gap: 10px; margin-top: 55px; }
-  .round-control, .round-control img { width: 42px; height: 42px; }
+  .round-control { width: 42px; height: 42px; }
   blockquote { font-size: 16px; }
   .cta { flex-direction: column; gap: 20px; text-align: center; }
   .cta .gold-button { width: min(100%, 330px); min-width: 0; margin: 8px 0 0; }

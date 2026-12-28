@@ -78,6 +78,30 @@ if (quote) {
     [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i === active));
   };
   show(0);
+
+  // Reserve room for the longest quote so the arrows stay put when the text changes.
+  const box = quote.closest("blockquote");
+  const reserveHeight = () => {
+    const copy = box.cloneNode(true);
+    copy.removeAttribute("aria-live");
+    copy.setAttribute("aria-hidden", "true");
+    copy.style.cssText = `position: absolute; visibility: hidden; min-height: 0; width: ${box.offsetWidth}px;`;
+    const [text, name] = copy.children;
+    text.removeAttribute("id");
+    name.removeAttribute("id");
+    box.after(copy);
+    const heights = testimonials.map(([words, person]) => {
+      text.textContent = words;
+      name.textContent = person;
+      return copy.offsetHeight;
+    });
+    copy.remove();
+    box.style.minHeight = `${Math.max(...heights)}px`;
+  };
+  reserveHeight();
+  document.fonts.ready.then(reserveHeight);
+  window.addEventListener("resize", reserveHeight);
+
   document.querySelectorAll("[data-testimonial-step]").forEach((button) => {
     button.addEventListener("click", () => show(active + Number(button.dataset.testimonialStep)));
   });
